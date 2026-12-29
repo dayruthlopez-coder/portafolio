@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Runelvis Dayruth López Tineo | Portafolio Creativo</title>
+
+  <!-- Google Fonts: Syne (títulos audaces), Space Grotesk (UI/subtítulos) e Inter (lectura limpia) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            void: '#06020E',
+            cosmic: '#1C0078',
+            surface: '#3A00A8',
+            neonPink: '#FF3A82',
+            electricPurple: '#7000FF',
+            coral: '#FF7369',
+            mint: '#00F5A0',
+          },
+          fontFamily: {
+            display: ['Syne', 'sans-serif'],
+            grotesk: ['Space Grotesk', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-void: #06020E;
+      --bg-cosmic: #1C0078;
+      --surface-purple: #3A00A8;
+      --neon-pink: #FF3A82;
+      --electric-purple: #7000FF;
+      --coral: #FF7369;
+      --mint: #00F5A0;
+    }
+
+    body {
+      background-color: var(--bg-void);
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(112, 0, 255, 0.35) 0%, transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(255, 58, 130, 0.25) 0%, transparent 38%),
+        radial-gradient(circle at 75% 78%, rgba(0, 245, 160, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 20% 85%, rgba(28, 0, 120, 0.65) 0%, transparent 50%),
+        radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 22px 22px;
+      color: #F6F2FF;
+      overflow-x: hidden;
+    }
+
+    /* Textura sutil de semitono (halftone) */
+    .halftone-overlay {
+      background-image: radial-gradient(rgba(255, 58, 130, 0.16) 1.2px, transparent 1.2px);
+      background-size: 14px 14px;
+    }
+
+    /* Tarjetas con estética Neon Glass Y2K */
+    .neon-card {
+      background: linear-gradient(145deg, rgba(58, 0, 168, 0.48), rgba(18, 4, 48, 0.85));
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(112, 0, 255, 0.55);
+      box-shadow: 0 8px 30px rgba(6, 2, 14, 0.6), inset 0 0 18px rgba(112, 0, 255, 0.12);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.28s ease,
+                  box-shadow 0.28s ease;
+    }
+
+    .neon-card:hover {
+      border-color: #00F5A0;
+      box-shadow: 0 0 22px rgba(0, 245, 160, 0.28),
+                  0 0 42px rgba(255, 58, 130, 0.18),
+                  0 16px 36px rgba(6, 2, 14, 0.75);
+      transform: translateY(-6px);
+    }
+
+    /* Brillo neón para texto y botones */
+    .text-glow-pink {
+      text-shadow: 0 0 16px rgba(255, 58, 130, 0.65), 0 0 32px rgba(112, 0, 255, 0.45);
+    }
+
+    .text-glow-mint {
+      text-shadow: 0 0 14px rgba(0, 245, 160, 0.55);
+    }
+
+    .btn-neon-pink {
+      background: linear-gradient(90deg, #FF3A82, #7000FF);
+      box-shadow: 0 0 18px rgba(255, 58, 130, 0.45);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-neon-pink:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 0 26px rgba(255, 58, 130, 0.75), 0 0 12px rgba(0, 245, 160, 0.45);
+      filter: brightness(1.08);
+    }
+
+    .btn-neon-mint {
+      border: 1.5px solid #00F5A0;
+      color: #00F5A0;
+      background: rgba(0, 245, 160, 0.08);
+      transition: all 0.2s ease;
+    }
+
+    .btn-neon-mint:hover {
+      background: #00F5A0;
+      color: #06020E;
+      box-shadow: 0 0 20px rgba(0, 245, 160, 0.65);
+      transform: translateY(-2px);
+    }
+
+    /* Estado activo de filtros */
+    .filter-btn.active {
+      background: linear-gradient(90deg, #FF3A82, #7000FF);
+      border-color: #FF3A82;
+      color: #FFFFFF;
+      box-shadow: 0 0 18px rgba(255, 58, 130, 0.55);
+    }
+
+    /* Animaciones flotantes y parpadeo de estrellas */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(4deg); }
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+
+    .animate-float {
+      animation: floatSlow 5.5s ease-in-out infinite;
+    }
+
+    .animate-float-delay {
+      animation: floatSlow 6.5s ease-in-out 1.4s infinite;
+    }
+
+    .star-twinkle {
+      animation: twinkle var(--tw-dur, 3s) ease-in-out infinite;
+      animation-delay: var(--tw-delay, 0s);
+    }
+
+    /* Badge dorado/neón para ganadora */
+    .winner-badge {
+      background: linear-gradient(135deg, #FFD700, #FF7369, #FF3A82);
+      color: #06020E;
+      box-shadow: 0 0 18px rgba(255, 215, 0, 0.45), 0 0 30px rgba(255, 58, 130, 0.35);
+    }
+
+    /* Scrollbar personalizada */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #06020E; }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #FF3A82, #7000FF);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-neonPink selection:text-white">
+
+  <!-- Campo de estrellas SVG neón parpadeantes en el fondo -->
+  <div id="starfield" class="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true"></div>
+
+  <!-- ================= 1. NAVBAR FIJO ================= -->
+  <header class="fixed top-0 left-0 right-0 z-40 px-4 pt-4">
+    <nav class="max-w-6xl mx-auto rounded-2xl bg-[#0b031c]/80 backdrop-blur-lg border border-electricPurple/50 shadow-[0_0_24px_rgba(112,0,255,0.28)] px-5 py-3 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#inicio" class="flex items-center gap-2 font-display font-extrabold text-lg sm:text-xl tracking-tight">
+        <svg class="w-6 h-6 text-mint drop-shadow-[0_0_8px_#00F5A0]" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 1l2.8 7.5L22 11l-7.2 2.5L12 21l-2.8-7.5L2 11l7.2-2.5L12 1z"/>
+        </svg>
+        <span class="bg-gradient-to-r from-neonPink via-coral to-mint bg-clip-text text-transparent">
+          RULO<span class="text-white">.</span>
+        </span>
+      </a>
+
+      <!-- Enlaces escritorio -->
+      <ul class="hidden md:flex items-center gap-6 font-grotesk text-sm font-medium text-purple-100">
+        <li><a href="#inicio" class="hover:text-mint transition-colors">Inicio</a></li>
+        <li><a href="#proyectos" class="hover:text-mint transition-colors">Proyectos</a></li>
+        <li><a href="#sobre-mi" class="hover:text-mint transition-colors">Sobre mí</a></li>
+        <li><a href="#certificados" class="hover:text-mint transition-colors">Certificados</a></li>
+        <li><a href="#trayectoria" class="hover:text-mint transition-colors">Trayectoria</a></li>
+        <li><a href="#contacto" class="px-4 py-1.5 rounded-full border border-neonPink text-neonPink hover:bg-neonPink hover:text-white transition-all">Contacto</a></li>
+      </ul>
+
+      <!-- Botón menú móvil -->
+      <button id="menuToggle" class="md:hidden p-2 rounded-xl border border-electricPurple/60 text-mint hover:bg-surface/60 transition" aria-label="Abrir menú">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </nav>
+
+    <!-- Menú desplegable móvil -->
+    <div id="mobileMenu" class="hidden md:hidden max-w-6xl mx-auto mt-2 rounded-2xl bg-[#0b031c]/95 backdrop-blur-xl border border-neonPink/50 p-4 shadow-2xl">
+      <ul class="flex flex-col gap-3 font-grotesk text-base font-medium text-center">
+        <li><a href="#inicio" class="mobile-link block py-2 rounded-xl hover:bg-surface/50 hover:text-mint">Inicio</a></li>
+        <li><a href="#proyectos" class="mobile-link block py-2 rounded-xl hover:bg-surface/50 hover:text-mint">Proyectos</a></li>
+        <li><a href="#sobre-mi" class="mobile-link block py-2 rounded-xl hover:bg-surface/50 hover:text-mint">Sobre mí</a></li>
+        <li><a href="#certificados" class="mobile-link block py-2 rounded-xl hover:bg-surface/50 hover:text-mint">Certificados</a></li>
+        <li><a href="#trayectoria" class="mobile-link block py-2 rounded-xl hover:bg-surface/50 hover:text-mint">Trayectoria</a></li>
+        <li><a href="#contacto" class="mobile-link block py-2 rounded-xl bg-gradient-to-r from-neonPink to-electricPurple text-white font-bold">Contacto</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+
+    <!-- ================= 2. HERO ================= -->
+    <section id="inicio" class="min-h-screen flex items-center pt-28 pb-16 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+        <!-- Información Hero -->
+        <div class="lg:col-span-7 text-center lg:text-left order-2 lg:order-1">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-surface/60 border border-mint/60 text-mint font-grotesk text-xs sm:text-sm font-medium mb-6 shadow-[0_0_16px_rgba(0,245,160,0.2)]">
+            <span class="w-2 h-2 rounded-full bg-mint animate-pulse"></span>
+            Ciudad Guayana, Venezuela · UCAB Guayana
+          </div>
+
+          <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl leading-[1.05] tracking-tight mb-5 text-glow-pink">
+            Runelvis Dayruth <br class="hidden sm:block" />
+            <span class="bg-gradient-to-r from-neonPink via-coral to-mint bg-clip-text text-transparent">
+              López Tineo
+            </span>
+          </h1>
+
+          <p class="font-grotesk text-base sm:text-lg text-coral font-medium mb-5">
+            Comunicación Social · Periodismo · Producción Audiovisual · Ilustración &amp; Animación 2D
+          </p>
+
+          <p class="text-purple-100/90 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+            Estudiante de <strong class="text-mint">7mo semestre</strong> en la UCAB Guayana. Comprometida con la ética y la excelencia en cada proyecto comunicacional, con capacidad integral desde la concepción hasta la finalización de iniciativas creativas para conectar con las audiencias.
+          </p>
+
+          <!-- Botones CTA -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+            <a href="#proyectos" class="btn-neon-pink w-full sm:w-auto px-8 py-3.5 rounded-full font-grotesk font-bold text-white text-sm sm:text-base inline-flex items-center justify-center gap-2">
+              Ver proyectos
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </a>
+            <a href="#contacto" class="btn-neon-mint w-full sm:w-auto px-8 py-3.5 rounded-full font-grotesk font-bold text-sm sm:text-base inline-flex items-center justify-center gap-2">
+              Contáctame
+            </a>
+          </div>
+        </div>
+
+        <!-- Avatar principal: Ilustración assets/415159.png rodeada de estrellas animadas -->
+        <div class="lg:col-span-5 flex justify-center order-1 lg:order-2">
+          <div class="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-96 lg:h-96 flex items-center justify-center">
+            <!-- Halo neón -->
+            <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-neonPink via-electricPurple to-mint opacity-45 blur-2xl animate-pulse"></div>
+            <div class="absolute inset-2 rounded-full border-2 border-dashed border-mint/60 animate-[spin_28s_linear_infinite]"></div>
+
+            <!-- Estrellas SVG decorativas -->
+            <svg class="w-9 h-9 text-neonPink absolute -top-3 left-6 animate-float drop-shadow-[0_0_10px_#FF3A82]" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 1l2.8 7.5L22 11l-7.2 2.5L12 21l-2.8-7.5L2 11l7.2-2.5L12 1z"/>
+            </svg>
+            <svg class="w-11 h-11 text-mint absolute bottom-2 -right-3 animate-float-delay drop-shadow-[0_0_12px_#00F5A0]" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z"/>
+            </svg>
+            <svg class="w-7 h-7 text-coral absolute top-14 -right-5 animate-float drop-shadow-[0_0_10px_#FF7369]" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 1l2.8 7.5L22 11l-7.2 2.5L12 21l-2.8-7.5L2 11l7.2-2.5L12 1z"/>
+            </svg>
+
+            <!-- Imagen del avatar -->
+            <div class="relative w-[88%] h-[88%] rounded-full overflow-hidden border-4 border-neonPink shadow-[0_0_32px_rgba(255,58,130,0.65)] bg-void flex items-center justify-center">
+              <img
+                src="assets/415159.png"
+                alt="Ilustración de Runelvis Dayruth López Tineo"
+                class="w-full h-full object-cover"
+                onerror="this.onerror=null; this.src='https://placehold.co/400x400/1C0078/00F5A0?text=assets/415159.png';"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 3. PROYECTOS DESTACADOS ================= -->
+    <section id="proyectos" class="py-20 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-12">
+          <span class="font-grotesk text-xs sm:text-sm uppercase tracking-[0.2em] text-mint font-bold">Portafolio creativo</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-5xl mt-2 text-glow-pink">
+            Proyectos <span class="text-neonPink">Destacados</span>
+          </h2>
+          <p class="text-purple-100/80 max-w-xl mx-auto mt-3 text-sm sm:text-base">
+            Cortometrajes, animación 2D, cómics, carruseles informativos e identidad gráfica para proyectos periodísticos.
+          </p>
+        </div>
+
+        <!-- Filtros interactivos -->
+        <div id="filterBar" class="flex flex-wrap items-center justify-center gap-3 mb-10">
+          <button data-filter="Todos" class="filter-btn active px-5 py-2 rounded-full border border-electricPurple/70 font-grotesk text-sm font-medium text-purple-100 hover:border-mint transition-all">
+            Todos
+          </button>
+          <button data-filter="Audiovisual" class="filter-btn px-5 py-2 rounded-full border border-electricPurple/70 font-grotesk text-sm font-medium text-purple-100 hover:border-mint transition-all">
+            Audiovisual
+          </button>
+          <button data-filter="Ilustración & Cómic" class="filter-btn px-5 py-2 rounded-full border border-electricPurple/70 font-grotesk text-sm font-medium text-purple-100 hover:border-mint transition-all">
+            Ilustración &amp; Cómic
+          </button>
+          <button data-filter="Diseño Periodístico" class="filter-btn px-5 py-2 rounded-full border border-electricPurple/70 font-grotesk text-sm font-medium text-purple-100 hover:border-mint transition-all">
+            Diseño Periodístico
+          </button>
+        </div>
+
+        <!-- Cuadrícula de proyectos -->
+        <div id="projectsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- ================= 4. SOBRE MÍ, HABILIDADES Y HERRAMIENTAS ================= -->
+    <section id="sobre-mi" class="py-20 px-4 sm:px-6 lg:px-8 halftone-overlay">
+      <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+
+        <!-- Foto de perfil real de Runelvis -->
+        <div class="lg:col-span-4 flex justify-center">
+          <div class="neon-card rounded-3xl p-4 w-full max-w-xs text-center border-neonPink/70">
+            <div class="rounded-2xl overflow-hidden border-2 border-mint shadow-[0_0_20px_rgba(255,58,130,0.4),0_0_30px_rgba(0,245,160,0.25)] mb-4 aspect-square bg-void">
+              <img
+                src="assets/415205_2.jpg"
+                alt="Foto de perfil de Runelvis Dayruth López Tineo"
+                class="w-full h-full object-cover"
+                onerror="this.onerror=function(){this.src='https://placehold.co/400x400/1C0078/00F5A0?text=Runelvis+Foto';}; this.src='assets/415205.jpg';"
+              />
+            </div>
+            <h3 class="font-display font-bold text-lg text-white">Sobre mí</h3>
+            <p class="text-xs text-purple-100/85 mt-1 leading-relaxed">
+              Licenciatura en Comunicación Social, mención Periodismo — <strong class="text-mint">UCAB Extensión Guayana</strong> (7mo semestre, en curso).
+            </p>
+          </div>
+        </div>
+
+        <!-- Habilidades, Herramientas e Idiomas -->
+        <div class="lg:col-span-8 space-y-6">
+          <div class="neon-card rounded-3xl p-6 sm:p-8">
+            <span class="font-grotesk text-xs uppercase tracking-[0.2em] text-mint font-bold">Perfil creativo</span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl mt-1 mb-6">
+              Habilidades, Herramientas &amp; <span class="text-neonPink">Idiomas</span>
+            </h2>
+
+            <div class="space-y-5">
+              <!-- Habilidades -->
+              <div>
+                <h3 class="font-grotesk text-xs uppercase tracking-widest text-coral font-bold mb-3">Habilidades</h3>
+                <div class="flex flex-wrap gap-2.5">
+                  <span class="px-4 py-1.5 rounded-full border border-neonPink/80 bg-neonPink/15 text-sm font-medium">Guionismo radial (guiones, noticias y micros)</span>
+                  <span class="px-4 py-1.5 rounded-full border border-neonPink/80 bg-neonPink/15 text-sm font-medium">Producción audiovisual y manejo de cámara</span>
+                  <span class="px-4 py-1.5 rounded-full border border-neonPink/80 bg-neonPink/15 text-sm font-medium">Ilustración y animación 2D</span>
+                  <span class="px-4 py-1.5 rounded-full border border-neonPink/80 bg-neonPink/15 text-sm font-medium">Animación de eventos</span>
+                </div>
+              </div>
+
+              <!-- Herramientas -->
+              <div>
+                <h3 class="font-grotesk text-xs uppercase tracking-widest text-mint font-bold mb-3">Herramientas</h3>
+                <div class="flex flex-wrap gap-2.5">
+                  <span class="px-4 py-1.5 rounded-full border border-mint/80 bg-mint/10 text-mint text-sm font-medium">Canva</span>
+                  <span class="px-4 py-1.5 rounded-full border border-mint/80 bg-mint/10 text-mint text-sm font-medium">Ibis Paint</span>
+                  <span class="px-4 py-1.5 rounded-full border border-mint/80 bg-mint/10 text-mint text-sm font-medium">Microsoft (Excel, Word)</span>
+                  <span class="px-4 py-1.5 rounded-full border border-mint/80 bg-mint/10 text-mint text-sm font-medium">Google Gemini</span>
+                  <span class="px-4 py-1.5 rounded-full border border-mint/80 bg-mint/10 text-mint text-sm font-medium">NotebookLM</span>
+                </div>
+              </div>
+
+              <!-- Idiomas -->
+              <div>
+                <h3 class="font-grotesk text-xs uppercase tracking-widest text-coral font-bold mb-3">Idiomas</h3>
+                <div class="flex flex-wrap gap-2.5">
+                  <span class="px-4 py-1.5 rounded-full border border-coral/80 bg-coral/15 text-coral text-sm font-medium">Español (Nativo)</span>
+                  <span class="px-4 py-1.5 rounded-full border border-coral/80 bg-coral/15 text-coral text-sm font-medium">Inglés (Básico / Nivel A2)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 5. CERTIFICADOS Y RECONOCIMIENTOS ================= -->
+    <section id="certificados" class="py-20 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-12">
+          <span class="font-grotesk text-xs sm:text-sm uppercase tracking-[0.2em] text-coral font-bold">Logros &amp; formación</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-5xl mt-2 text-glow-mint">
+            Certificados &amp; <span class="text-mint">Reconocimientos</span>
+          </h2>
+        </div>
+
+        <div id="certificatesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- ================= 6. LIDERAZGO, PROTOCOLO Y VOLUNTARIADO ================= -->
+    <section id="trayectoria" class="py-20 px-4 sm:px-6 lg:px-8 halftone-overlay">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-14">
+          <span class="font-grotesk text-xs sm:text-sm uppercase tracking-[0.2em] text-neonPink font-bold">Impacto universitario</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-5xl mt-2">
+            Liderazgo, Protocolo &amp; <span class="text-coral">Voluntariado</span>
+          </h2>
+        </div>
+
+        <div class="relative border-l-2 border-neonPink/70 ml-4 sm:ml-8 pl-6 sm:pl-10 space-y-8">
+          <!-- Item 1 -->
+          <div class="relative neon-card rounded-2xl p-6">
+            <span class="absolute -left-[35px] sm:-left-[51px] top-7 w-4 h-4 rounded-full bg-mint border-4 border-void shadow-[0_0_12px_#00F5A0]"></span>
+            <span class="inline-block px-3 py-1 rounded-full bg-neonPink/20 border border-neonPink text-neonPink font-grotesk text-xs font-bold mb-2">
+              2025 – 2026
+            </span>
+            <h3 class="font-display font-bold text-xl text-white">Equipo de protocolo — UCAB Guayana</h3>
+            <p class="text-purple-100/85 text-sm sm:text-base mt-2 leading-relaxed">
+              Gestión y coordinación de eventos institucionales y anfitriona (Host) en el festival <strong class="text-mint">"Cineditar"</strong>.
+            </p>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="relative neon-card rounded-2xl p-6">
+            <span class="absolute -left-[35px] sm:-left-[51px] top-7 w-4 h-4 rounded-full bg-neonPink border-4 border-void shadow-[0_0_12px_#FF3A82]"></span>
+            <span class="inline-block px-3 py-1 rounded-full bg-mint/15 border border-mint text-mint font-grotesk text-xs font-bold mb-2">
+              2023 – 2026
+            </span>
+            <h3 class="font-display font-bold text-xl text-white">Guía universitaria y voluntaria — UCAB Guayana</h3>
+            <p class="text-purple-100/85 text-sm sm:text-base mt-2 leading-relaxed">
+              Liderazgo en jornadas de inducción para nuevos ingresos y participación en proyectos de voluntariado comunitario, incluyendo <strong class="text-coral">Pazando UCAB 2026</strong>.
+            </p>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="relative neon-card rounded-2xl p-6">
+            <span class="absolute -left-[35px] sm:-left-[51px] top-7 w-4 h-4 rounded-full bg-coral border-4 border-void shadow-[0_0_12px_#FF7369]"></span>
+            <span class="inline-block px-3 py-1 rounded-full bg-coral/20 border border-coral text-coral font-grotesk text-xs font-bold mb-2">
+              2024 – 2025
+            </span>
+            <h3 class="font-display font-bold text-xl text-white">Programas de liderazgo — PLIULL y RYLA Rotary</h3>
+            <p class="text-purple-100/85 text-sm sm:text-base mt-2 leading-relaxed">
+              Representante universitaria en formación de liderazgo ignaciano latinoamericano y ediciones Rotary sobre comunicación asertiva en redes sociales y liderazgo sin fronteras.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= 7. FOOTER / CONTACTO ================= -->
+  <footer id="contacto" class="relative z-10 border-t border-electricPurple/50 bg-[#080214]/90 backdrop-blur-lg mt-12 py-16 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-5xl mx-auto text-center">
+      <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-glow-pink mb-4">
+        ¡Conectemos y <span class="text-mint">creemos</span>!
+      </h2>
+      <p class="text-purple-100/80 text-sm sm:text-base max-w-xl mx-auto mb-10">
+        Disponible para proyectos audiovisuales, ilustraciones, guiones y colaboraciones creativas desde Ciudad Guayana para el mundo.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
+        <!-- Correo -->
+        <a href="mailto:dayruthlopez@gmail.com" class="neon-card rounded-2xl p-5 flex flex-col items-center gap-2 hover:text-mint">
+          <span class="text-neonPink font-grotesk text-xs uppercase tracking-widest font-bold">Correo</span>
+          <span class="text-sm font-medium break-all">dayruthlopez@gmail.com</span>
+        </a>
+
+        <!-- Teléfono / WhatsApp -->
+        <a href="https://wa.me/584121807819" target="_blank" rel="noopener noreferrer" class="neon-card rounded-2xl p-5 flex flex-col items-center gap-2 hover:text-mint">
+          <span class="text-mint font-grotesk text-xs uppercase tracking-widest font-bold">WhatsApp</span>
+          <span class="text-sm font-medium">+58 412 180 7819</span>
+        </a>
+
+        <!-- Instagram Personal / Portafolio -->
+        <a href="https://www.instagram.com/daytimes_" target="_blank" rel="noopener noreferrer" class="neon-card rounded-2xl p-5 flex flex-col items-center gap-2 hover:text-mint">
+          <span class="text-coral font-grotesk text-xs uppercase tracking-widest font-bold">IG Personal</span>
+          <span class="text-sm font-medium">@daytimes_</span>
+        </a>
+
+        <!-- Instagram Ilustración / Arte -->
+        <a href="https://www.instagram.com/rulolandia_" target="_blank" rel="noopener noreferrer" class="neon-card rounded-2xl p-5 flex flex-col items-center gap-2 hover:text-mint">
+          <span class="text-electricPurple font-grotesk text-xs uppercase tracking-widest font-bold">IG Arte</span>
+          <span class="text-sm font-medium">@rulolandia_</span>
+        </a>
+      </div>
+
+      <p class="font-grotesk text-xs text-purple-200/60">
+        © <span id="year"></span> Runelvis Dayruth López Tineo · Ciudad Guayana, Venezuela.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ================= MODAL DE PROYECTO ================= -->
+  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-void/85 backdrop-blur-md">
+    <div class="relative w-full max-w-2xl neon-card rounded-3xl overflow-hidden max-h-[90vh] flex flex-col border-mint/70">
+      <button id="closeModal" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-void/80 border border-neonPink text-white flex items-center justify-center hover:bg-neonPink transition" aria-label="Cerrar modal">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Contenedor de imagen o reproductor de video -->
+      <div id="modalMedia" class="w-full bg-black flex items-center justify-center max-h-80 overflow-hidden border-b border-electricPurple/50"></div>
+
+      <!-- Detalles del proyecto -->
+      <div class="p-6 sm:p-8 overflow-y-auto">
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <span id="modalCategory" class="px-3 py-1 rounded-full bg-mint/15 border border-mint text-mint font-grotesk text-xs font-bold"></span>
+          <span id="modalRole" class="px-3 py-1 rounded-full bg-neonPink/15 border border-neonPink text-neonPink font-grotesk text-xs font-bold"></span>
+        </div>
+        <h3 id="modalTitle" class="font-display font-extrabold text-2xl sm:text-3xl text-white mb-3"></h3>
+        <p id="modalDescription" class="text-purple-100/90 text-sm sm:text-base leading-relaxed mb-6"></p>
+        <div id="modalActions" class="flex flex-wrap gap-3"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= JAVASCRIPT EMBEBIDO ================= -->
+  <script>
+    // Año dinámico en footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Menú móvil
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuToggle.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Generar campo de estrellas SVG neón parpadeantes
+    const starfield = document.getElementById('starfield');
+    const starColors = ['#FF3A82', '#00F5A0', '#7000FF', '#FF7369', '#FFFFFF'];
+    for (let i = 0; i < 36; i++) {
+      const star = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      const size = Math.floor(Math.random() * 14) + 6;
+      star.setAttribute('viewBox', '0 0 24 24');
+      star.setAttribute('fill', starColors[i % starColors.length]);
+      star.classList.add('absolute', 'star-twinkle');
+      star.style.width = `${size}px`;
+      star.style.height = `${size}px`;
+      star.style.top = `${Math.random() * 100}%`;
+      star.style.left = `${Math.random() * 100}%`;
+      star.style.setProperty('--tw-dur', `${(Math.random() * 3 + 2).toFixed(2)}s`);
+      star.style.setProperty('--tw-delay', `${(Math.random() * 3).toFixed(2)}s`);
+      star.innerHTML = '<path d="M12 1l2.6 7.4L22 11l-7.4 2.6L12 21l-2.6-7.4L2 11l7.4-2.6L12 1z"/>';
+      starfield.appendChild(star);
+    }
+
+    // Datos de Proyectos
+    const projects = [
+      {
+        title: 'Fisherman',
+        category: 'Audiovisual',
+        subCategory: 'Animación 2D',
+        role: 'Realizadora',
+        image: 'assets/projects/415203.jpg',
+        description: 'Realizadora del cortometraje animado (narrativa, ilustración, animación 2D y postproducción, UCAB Guayana).',
+        link: null,
+        linkLabel: 'Próximamente',
+        isVideo: false
+      },
+      {
+        title: 'Boots',
+        category: 'Audiovisual',
+        subCategory: 'Edición · Ganador Cineditar',
+        role: 'Editora',
+        image: 'assets/projects/415202.jpg',
+        description: 'Editora del cortometraje ganador de "Mejor Edición" en el festival "Cineditar".',
+        link: 'https://drive.google.com/file/d/1yLrEP-49jAzjDVBslFK-XQ1KI2xCUD2w/view?usp=drivesdk',
+        linkLabel: 'Reproducir cortometraje',
+        isVideo: false
+      },
+      {
+        title: "Let's Help Venezuela",
+        category: 'Ilustración & Cómic',
+        subCategory: 'Periodismo 360',
+        role: 'Ilustradora',
+        image: 'assets/projects/415181.png',
+        description: 'Ilustradora en Periodismo 360 UCAB Guayana (posts y carruseles sobre los sucesos del 24 de junio).',
+        link: 'https://drive.google.com/file/d/1VVSFyca9hoWZ8tdgi8y3iEX-px5Bi9Hg/view?usp=drivesdk',
+        linkLabel: 'Ver carrusel (PDF)',
+        isVideo: false
+      },
+      {
+        title: 'Las emociones también importan',
+        category: 'Ilustración & Cómic',
+        subCategory: 'Salud Mental',
+        role: 'Ilustradora',
+        image: 'assets/projects/415180.jpg',
+        description: 'Ilustradora en Periodismo 360 UCAB Guayana (carruseles sobre líneas de atención psicológica).',
+        link: 'https://drive.google.com/file/d/1beW44B8dhwZdCLUWinr_CCZSbajXWOph/view?usp=drivesdk',
+        linkLabel: 'Ver carrusel (PDF)',
+        isVideo: false
+      },
+      {
+        title: 'Cómic: "Uso de la IA"',
+        category: 'Ilustración & Cómic',
+        subCategory: 'Cómic Educativo',
+        role: 'Maquetación e ilustración',
+        image: 'assets/projects/Tira.jpg',
+        description: 'Maquetación e ilustración de cómic/carrusel sobre el uso de la IA.',
+        link: 'https://drive.google.com/file/d/1FvHYtBj68kxz35z6o7LjvAykYCS59r16/view?usp=drivesdk',
+        linkLabel: 'Ver tira completa',
+        isVideo: false
+      },
+      {
+        title: 'Memorias sepultadas',
+        category: 'Diseño Periodístico',
+        subCategory: 'Investigación',
+        role: 'Diseñadora',
+        image: 'assets/projects/415198.jpg',
+        description: 'Diseño de imagen gráfica para Métodos de investigación periodística UCAB Guayana.',
+        link: 'https://drive.google.com/file/d/1dQafsfCcC995KsDY-SOcgvhwCyA7qJRX/view?usp=drivesdk',
+        linkLabel: 'Ver proyecto (PDF)',
+        isVideo: false
+      },
+      {
+        title: 'Guayana en puntos suspensivos',
+        category: 'Diseño Periodístico',
+        subCategory: 'Identidad Visual',
+        role: 'Diseñadora',
+        image: 'assets/projects/415194.jpg',
+        description: 'Diseño de imagen gráfica para investigación periodística UCAB Guayana.',
+        link: 'https://drive.google.com/file/d/1JnoyYQozkWGRwzafkemZqeGcdOfAwTGI/view?usp=drivesdk',
+        linkLabel: 'Ver manual gráfico (PDF)',
+        isVideo: false
+      }
+    ];
+
+    // Datos de Certificados y Reconocimientos
+    const certificates = [
+      {
+        title: 'Mejor Edición — Festival "Cineditar"',
+        issuer: 'Cortometraje "Boots" · UCAB Guayana',
+        date: 'Reconocimiento',
+        badge: 'Ganadora',
+        link: 'https://drive.google.com/file/d/1yLrEP-49jAzjDVBslFK-XQ1KI2xCUD2w/view?usp=drivesdk'
+      },
+      {
+        title: 'Actuación para Teatro y Televisión',
+        issuer: 'GIU, 3 meses de formación',
+        date: 'Certificado',
+        badge: null,
+        link: 'https://drive.google.com/file/d/1PlBFPGf0BBqAQ0fN5plFrMyADb1VSvFA/view?usp=drivesdk'
+      },
+      {
+        title: 'Taller de Doblaje',
+        issuer: 'COMSOC / CECOSO — UCAB Guayana',
+        date: 'Dic 2024',
+        badge: null,
+        link: 'https://drive.google.com/file/d/13C9Qg22rDOOT0srAZLyafJqcO0hN0AVC/view?usp=drivesdk'
+      },
+      {
+        title: 'Programa de Liderazgo Ignaciano Universitario Latinoamericano (PLIULL)',
+        issuer: 'AUSJAL / UCAB',
+        date: 'Oct 2025',
+        badge: null,
+        link: 'https://drive.google.com/file/d/1xxn4SKE9ssB6U7GSx5pXYJAWUvGp_82C/view?usp=drivesdk'
+      },
+      {
+        title: 'RYLA Rotary Salto Ángel 2025',
+        issuer: '"Liderazgo sin fronteras"',
+        date: 'Mayo 2025',
+        badge: null,
+        link: 'https://drive.google.com/file/d/1aa01b5clN4zotLB-GizhgjJJGG1BkIlq/view?usp=drivesdk'
+      },
+      {
+        title: 'RYLA Rotary Salto Ángel 2024',
+        issuer: '"El poder de las redes sociales"',
+        date: 'Mayo 2024',
+        badge: null,
+        link: 'https://drive.google.com/file/d/1UGQnhE1WrP6bie_-XLTgPTPq_bat20it/view?usp=drivesdk'
+      }
+    ];
+
+    // Renderizar Proyectos
+    const projectsGrid = document.getElementById('projectsGrid');
+    function renderProjects(filter = 'Todos') {
+      projectsGrid.innerHTML = '';
+      const filtered = filter === 'Todos' ? projects : projects.filter(p => p.category === filter);
+
+      filtered.forEach(p => {
+        const card = document.createElement('article');
+        card.className = 'neon-card rounded-3xl overflow-hidden flex flex-col cursor-pointer group';
+        const fallbackUrl = `https://placehold.co/600x400/1C0078/00F5A0?text=${encodeURIComponent(p.title)}`;
+
+        card.innerHTML = `
+          <div class="relative aspect-[16/10] bg-void overflow-hidden border-b border-electricPurple/40">
+            <img
+              src="${p.image}"
+              alt="${p.title}"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              onerror="this.onerror=null; this.src='${fallbackUrl}';"
+            />
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-void/80 backdrop-blur border border-mint/70 text-mint font-grotesk text-[11px] font-bold">
+              ${p.category}
+            </span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col">
+            <div class="flex items-center justify-between gap-2 text-xs font-grotesk text-coral font-medium mb-1.5">
+              <span>${p.role}</span>
+              <span class="text-purple-200/70">${p.subCategory}</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-white mb-2 group-hover:text-mint transition-colors">${p.title}</h3>
+            <p class="text-purple-100/80 text-sm line-clamp-2 mb-4 flex-1">${p.description}</p>
+            <div class="flex items-center justify-between pt-3 border-t border-electricPurple/35">
+              <span class="font-grotesk text-xs font-bold text-neonPink group-hover:underline">Ver detalles →</span>
+              ${p.link
+                ? `<span class="w-2.5 h-2.5 rounded-full bg-mint shadow-[0_0_8px_#00F5A0]" title="Archivo disponible"></span>`
+                : `<span class="text-[11px] font-grotesk text-purple-300/70">Próximamente</span>`}
+            </div>
+          </div>
+        `;
+
+        card.addEventListener('click', () => openProjectModal(p, fallbackUrl));
+        projectsGrid.appendChild(card);
+      });
+    }
+
+    // Eventos de filtro
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderProjects(btn.dataset.filter);
+      });
+    });
+
+    // Renderizar Certificados
+    const certificatesGrid = document.getElementById('certificatesGrid');
+    certificates.forEach(c => {
+      const card = document.createElement('div');
+      card.className = 'neon-card rounded-3xl p-6 flex flex-col justify-between';
+      card.innerHTML = `
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="font-grotesk text-xs text-purple-200/80">${c.date}</span>
+            ${c.badge
+              ? `<span class="winner-badge px-3 py-1 rounded-full font-grotesk text-[11px] font-extrabold uppercase tracking-wider">★ ${c.badge}</span>`
+              : `<svg class="w-5 h-5 text-mint" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.6 7.4L22 11l-7.4 2.6L12 21l-2.6-7.4L2 11l7.4-2.6L12 1z"/></svg>`}
+          </div>
+          <h3 class="font-display font-bold text-lg text-white mb-1">${c.title}</h3>
+          <p class="text-purple-100/75 text-sm mb-5">${c.issuer}</p>
+        </div>
+        ${c.link
+          ? `<a href="${c.link}" target="_blank" rel="noopener noreferrer" class="btn-neon-mint w-full py-2.5 rounded-full font-grotesk text-xs font-bold text-center">Ver certificado ↗</a>`
+          : `<span class="w-full py-2.5 rounded-full border border-coral/50 bg-coral/10 text-coral font-grotesk text-xs font-bold text-center">Reconocimiento destacado</span>`}
+      `;
+      certificatesGrid.appendChild(card);
+    });
+
+    // Lógica del Modal
+    const modal = document.getElementById('projectModal');
+    const modalMedia = document.getElementById('modalMedia');
+    const modalCategory = document.getElementById('modalCategory');
+    const modalRole = document.getElementById('modalRole');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDescription = document.getElementById('modalDescription');
+    const modalActions = document.getElementById('modalActions');
+
+    function openProjectModal(p, fallbackUrl) {
+      modalCategory.textContent = p.category;
+      modalRole.textContent = p.role;
+      modalTitle.textContent = p.title;
+      modalDescription.textContent = p.description;
+
+      if (p.isVideo && p.link) {
+        modalMedia.innerHTML = `
+          <video controls class="w-full max-h-80 bg-black" poster="${p.image}">
+            <source src="${p.link}" type="video/mp4" />
+            Tu navegador no soporta la reproducción de video.
+          </video>`;
+      } else {
+        modalMedia.innerHTML = `
+          <img src="${p.image}" alt="${p.title}" class="w-full max-h-80 object-contain bg-void" onerror="this.onerror=null; this.src='${fallbackUrl}';" />`;
+      }
+
+      if (p.link) {
+        modalActions.innerHTML = `
+          <a href="${p.link}" target="_blank" rel="noopener noreferrer" class="btn-neon-pink px-6 py-2.5 rounded-full font-grotesk text-sm font-bold text-white">
+            ${p.linkLabel} ↗
+          </a>`;
+      } else {
+        modalActions.innerHTML = `
+          <button disabled class="px-6 py-2.5 rounded-full border border-purple-400/40 text-purple-300/60 font-grotesk text-sm font-medium cursor-not-allowed">
+            ${p.linkLabel}
+          </button>`;
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProjectModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      modalMedia.innerHTML = '';
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('closeModal').addEventListener('click', closeProjectModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeProjectModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeProjectModal();
+    });
+
+    // Inicializar
+    renderProjects('Todos');
+  </script>
+</body>
+</html>
